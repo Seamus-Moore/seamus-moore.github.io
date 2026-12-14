@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seamus Moore — 3D Generalist & Game Developer</title>
+<meta name="description" content="Portfolio of Seamus Moore, 3D generalist working in Maya, Substance Painter, Blender and Unreal Engine: environments, film lighting, props and real-time effects.">
+<meta property="og:title" content="Seamus Moore — 3D Generalist & Game Developer">
+<meta property="og:description" content="Environments, film lighting and real-time work in Maya, Blender and Unreal Engine.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://static.wixstatic.com/media/963946_c097ed1a458d4fab993ab148c611b88f~mv2.png/v1/fill/w_1200,h_630,al_c,q_85,enc_auto/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0c0f;--panel:#14161b;--line:#23262e;--text:#e9eaee;--muted:#9a9fab;--accent:#ffb347;--accent2:#ff7a45}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.1;letter-spacing:-.02em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.solid{background:rgba(11,12,15,.85);backdrop-filter:blur(12px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:"Space Grotesk";font-weight:700;font-size:18px;letter-spacing:.02em}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:30px;list-style:none;font-size:14px;color:var(--muted)}
+nav ul a:hover{color:var(--text)}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding-bottom:12vh;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url("https://static.wixstatic.com/media/963946_c097ed1a458d4fab993ab148c611b88f~mv2.png/v1/fill/w_2000,h_1200,al_c,q_85,enc_auto/hero.jpg") center/cover;transform:scale(1.06);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.14) translate(-1.5%,-1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,15,.35) 0%,rgba(11,12,15,.55) 45%,var(--bg) 100%),linear-gradient(90deg,rgba(11,12,15,.85) 0%,rgba(11,12,15,0) 65%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;text-transform:uppercase;letter-spacing:.18em;color:var(--accent);margin-bottom:22px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--accent)}
+.hero h1{font-size:clamp(48px,9vw,120px);font-weight:700;max-width:11ch}
+.hero p{max-width:560px;color:#c9ccd4;font-size:clamp(16px,1.6vw,19px);margin:24px 0 36px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,background .2s,border-color .2s}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#111}
+.btn.ghost{border:1px solid rgba(255,255,255,.25)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost:hover{border-color:var(--text)}
+.scroll-cue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;font-size:12px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+/* sections */
+section{padding:120px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.head h2{font-size:clamp(34px,5vw,56px)}
+.head p{color:var(--muted);max-width:440px}
+.label{font-size:13px;text-transform:uppercase;letter-spacing:.18em;color:var(--accent);margin-bottom:14px}
+/* filters */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.filters button{background:none;border:1px solid var(--line);color:var(--muted);padding:9px 18px;border-radius:999px;font:500 14px Inter;cursor:pointer;transition:.2s}
+.filters button:hover{color:var(--text);border-color:#3a3e48}
+.filters button.on{background:var(--text);color:#111;border-color:var(--text)}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:dense;gap:20px}
+.card{grid-column:span 4;position:relative;border-radius:14px;overflow:hidden;background:var(--panel);cursor:pointer;aspect-ratio:16/9;opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.card.in{opacity:1;transform:none}
+.card.big{grid-column:span 8;grid-row:span 2;aspect-ratio:auto}
+.card.half{grid-column:span 6}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+.card:hover img{transform:scale(1.06);filter:brightness(1.08)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.85))}
+.meta{position:absolute;left:22px;right:22px;bottom:20px;z-index:2}
+.meta h3{font-size:22px;margin-bottom:8px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(6px);color:#dfe1e6}
+.count{position:absolute;top:16px;right:16px;z-index:2;font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#ddd}
+.card.hide{display:none}
+/* building */
+.building{background:linear-gradient(180deg,var(--bg),#101218)}
+.build-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.bcard{border:1px dashed #333844;border-radius:14px;padding:30px;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;background:rgba(255,255,255,.015)}
+.bcard .status{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.bcard h3{font-size:22px;margin:14px 0 10px}
+.bcard p{color:var(--muted);font-size:15px}
+/* about */
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+.about-img{border-radius:16px;overflow:hidden;aspect-ratio:1/1;position:relative}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about h2{font-size:clamp(34px,4.5vw,52px);margin-bottom:24px}
+.about p{color:#c3c6ce;margin-bottom:18px;font-size:17px}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.skill{border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px}
+.skill b{display:block;font-family:"Space Grotesk";font-size:15px;margin-bottom:2px}
+.skill span{color:var(--muted)}
+/* contact */
+.contact{text-align:center;padding:140px 0 60px;border-top:1px solid var(--line)}
+.contact h2{font-size:clamp(40px,7vw,88px);margin:10px 0 26px}
+.contact .mail{font-size:clamp(18px,2.4vw,26px);border-bottom:2px solid var(--accent);padding-bottom:4px}
+.socials{display:flex;justify-content:center;gap:14px;margin-top:40px}
+.socials a{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:12px 22px;border-radius:999px;font-size:14px;transition:.2s}
+.socials a:hover{border-color:var(--text)}
+.socials svg{width:18px;height:18px;fill:currentColor}
+footer{color:#5f6470;font-size:13px;text-align:center;padding:50px 0 40px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,6,8,.96);display:none;flex-direction:column}
+.lb.open{display:flex}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:20px 28px;gap:20px}
+.lb-top h3{font-size:22px}
+.lb-top p{color:var(--muted);font-size:14px;max-width:760px;margin-top:4px}
+.lb-top .cap{color:var(--accent);font-weight:600}
+.lb-close{background:none;border:1px solid #333;color:#fff;width:44px;height:44px;border-radius:50%;font-size:22px;cursor:pointer;flex:none}
+.lb-stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0;padding:0 80px}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.08);border:none;color:#fff;width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer}
+.lb-nav:hover{background:rgba(255,255,255,.18)}
+.lb-prev{left:18px}.lb-next{right:18px}
+.lb-thumbs{display:flex;gap:8px;justify-content:center;padding:18px;overflow-x:auto}
+.lb-thumbs img{width:84px;height:56px;object-fit:cover;border-radius:6px;opacity:.45;cursor:pointer;border:2px solid transparent}
+.lb-thumbs img.on{opacity:1;border-color:var(--accent)}
+@media(max-width:900px){
+ nav ul{display:none}
+ .grid{grid-auto-rows:auto}
+ .card,.card.big,.card.tall,.card.half{grid-column:span 12;grid-row:auto;aspect-ratio:16/9}
+ .build-grid,.about-grid{grid-template-columns:1fr}
+ .about-grid{gap:40px}
+ section{padding:80px 0}
+ .lb-stage{padding:0 10px}
+ .lb-nav{width:40px;height:40px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+ <a href="#top" class="logo">SEAMUS<span>.</span>MOORE</a>
+ <ul><li><a href="#reel">Reel</a></li><li><a href="#work">Work</a></li><li><a href="#building">Now Building</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="hero-bg"></div>
+ <div class="wrap">
+  <div class="eyebrow">3D Generalist · Game Developer</div>
+  <h1>Seamus Moore</h1>
+  <p>Environments, film lighting and real-time worlds built in Maya, Blender and Unreal Engine. Now building AI-assisted games and interactive tools.</p>
+  <div class="btns"><a class="btn primary" href="#reel">▶ Watch Reel</a><a class="btn ghost" href="#work">View Work</a></div>
+ </div>
+ <div class="scroll-cue">Scroll</div>
+</header>
+
+<section id="reel" class="reel"><div class="wrap">
+ <style>.reel{padding:110px 0 40px}.reel video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;background:#000;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.5)}</style>
+ <div class="head">
+  <div><div class="label">Showreel</div><h2>Portfolio Reel</h2></div>
+  <p>A quick look at my lighting, environment and modelling work in motion.</p>
+ </div>
+ <video controls playsinline preload="metadata" poster="https://static.wixstatic.com/media/963946_c097ed1a458d4fab993ab148c611b88f~mv2.png/v1/fill/w_1600,h_900,al_c,q_85,enc_auto/poster.jpg">
+  <source src="https://video.wixstatic.com/video/963946_deb0b268cfca4ccabe7599f45476712d/1080p/mp4/file.mp4" type="video/mp4">
+ </video>
+</div></section>
+
+<section id="work"><div class="wrap">
+ <div class="head">
+  <div><div class="label">Selected Work</div><h2>Projects</h2></div>
+  <p>A selection of environment, prop and real-time work. Click any project to see the full gallery.</p>
+ </div>
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="building" id="building"><div class="wrap">
+ <div class="head">
+  <div><div class="label">In Development</div><h2>Now Building</h2></div>
+  <p>New projects combining my 3D background with AI-assisted development. Follow along on YouTube and TikTok.</p>
+ </div>
+ <div class="build-grid">
+  <div class="bcard"><div><div class="status">● In Progress</div><h3>Browser Game Prototype</h3><p>A small real-time 3D game playable right in the browser, using my own models and lighting.</p></div><div class="tags"><span class="tag">Three.js</span><span class="tag">AI-Assisted</span></div></div>
+  <div class="bcard"><div><div class="status">○ Planned</div><h3>Roblox Experience</h3><p>A game built for Roblox's audience, with custom 3D assets made in Blender.</p></div><div class="tags"><span class="tag">Roblox</span><span class="tag">Blender</span></div></div>
+  <div class="bcard"><div><div class="status">○ Planned</div><h3>AI Tools & Experiments</h3><p>Small apps and interactive experiments exploring what AI-assisted development can do.</p></div><div class="tags"><span class="tag">Web</span><span class="tag">AI-Assisted</span></div></div>
+ </div>
+</div></section>
+
+<section class="about" id="about"><div class="wrap about-grid">
+ <div>
+  <div class="label">About</div>
+  <h2>3D Artist Turned Game Builder</h2>
+  <p>I'm Seamus Moore, a 3D generalist with a Bachelor of Fine Arts (Animation). I create environments, props and real-time scenes in Maya, Substance Painter, Blender and Unreal Engine, from lighting for short films to hand-modelled interiors, hard-surface models, shaders and effects.</p>
+  <p>I'm now combining that 3D foundation with AI-assisted development to build small games and interactive tools, and I share the process on YouTube and TikTok. I'm open to work, freelance projects and collaborations.</p>
+  <div class="skills">
+   <div class="skill"><b>Maya & Substance Painter</b><span>Modelling, Hard-Surface, Texturing</span></div>
+   <div class="skill"><b>Unreal Engine</b><span>Lighting, Shaders, Effects</span></div>
+   <div class="skill"><b>Blender</b><span>Simulation, Rigging, Cycles</span></div>
+   <div class="skill"><b>Game Development</b><span>Prototyping, AI-Assisted Workflows</span></div>
+  </div>
+ </div>
+ <div class="about-img"><img src="https://static.wixstatic.com/media/963946_2189928a63614d71b9c8947728e7a019~mv2.png/v1/fill/w_1000,h_1000,al_c,q_90,enc_auto/about.jpg" alt="Dragon Slayer sword render from Berserk" loading="lazy"></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+ <div class="label">Contact</div>
+ <h2>Let's Make Something.</h2>
+ <a class="mail" href="mailto:seamusmoore000@gmail.com">seamusmoore000@gmail.com</a>
+ <div class="socials">
+  <a href="https://www.youtube.com/@silentxknife" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>YouTube</a>
+  <a href="https://www.tiktok.com/@silentxknife" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.4a2.9 2.9 0 1 1-2-2.7V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8.2 8.2 0 0 0 4.8 1.5V6.7z"/></svg>TikTok</a>
+ </div>
+</div></section>
+<footer>© <span id="yr"></span> Seamus Moore</footer>
+
+<div class="lb" id="lb">
+ <div class="lb-top"><div><h3 id="lbTitle"></h3><p id="lbCap" class="cap"></p><p id="lbDesc"></p></div><button class="lb-close" id="lbClose" aria-label="Close">×</button></div>
+ <div class="lb-stage"><button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button><img id="lbImg" alt=""><button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button></div>
+ <div class="lb-thumbs" id="lbThumbs"></div>
+</div>
+
+<script>
+const M=id=>"https://static.wixstatic.com/media/963946_"+id;
+const SZ=(id,w,h)=>id.endsWith(".gif")?M(id):M(id)+`/v1/fill/w_${w},h_${h},al_c,q_85,enc_auto/img.jpg`;
+const FULL=id=>id.endsWith(".gif")?M(id):M(id)+"/v1/fit/w_2200,h_2200,q_90,enc_auto/img.jpg";
+const P=[
+ {t:"Wizard's Room",cat:"Environments",size:"big",cv:2,tags:["Environment Design","Maya","Substance Painter","Unreal Engine 4"],d:"Everything hand modelled in Autodesk Maya, textured in Substance Painter and rendered in Unreal Engine 4.",imgs:["f4b140f41e8c433fa199a6ace7c25f15~mv2.png","9292c32c79d3447ea93788d5d12ea012~mv2.png","c097ed1a458d4fab993ab148c611b88f~mv2.png","d79836e2b10140ab99add5639c6f4158~mv2.png"],c:["Wizard's Room","Wizard's Room","Wizard's Room","Wizard's Room"]},
+ {t:"The Curse of Bat",cat:"Short Films",cv:1,tr:6,tags:["Lighting","Props","Unreal Engine 4"],d:"Unreal Engine 4 lighting and fire bowl prop models for the short film \"The Curse of Bat\".",imgs:["fccac23cd9434890823f0c53850f6149~mv2.png","5a544731913b4fdeaaf7519f72a66fd3~mv2.png","a8ae41f36bf04598ad7899a4660f98e3~mv2.png","dc1e78c4b0d44084a463869b0269e3a8~mv2.png","e627d198fd5d49a19feaef0ef1ea4d55~mv2.png","8737b158d1dc486e9d6bc965bf46000c~mv2.png","afa6b8b169cb435aacdec35b772e7796~mv2.png"],c:["UE4 Lighting Test","UE4 Lighting Test","UE4 Lighting Test","UE4 Lighting Test","UE4 Lighting Test","UE4 Lighting Test","Fire Bowl Models"]},
+ {t:"Drop in the Night",cat:"Short Films",cv:1,tags:["Lighting","Unreal Engine 4"],d:"Unreal Engine 4 lighting passes for the mancave and bathroom scenes of the short film \"Drop in the Night\".",imgs:["f4bcf2f463dd4f04b997636439b4df12~mv2.png","58be1e1559ff43429fc5d5145571aafa~mv2.jpeg","5feebdf497eb412680a1f08aa2bc8b48~mv2.png","d9c7d72f4e0b473483d5314b253d4669~mv2.jpeg","8901808d4df34f67af7496dc3419039c~mv2.jpeg"],c:["Mancave Lighting Pass 1","Mancave Lighting Pass 2","Bathroom Lighting Pass 1","Bathroom Lighting Pass 2","Bathroom Lighting Pass 2-1"]},
+ {t:"Dark City",cat:"Environments",tags:["CGI Composite","Blender Cycles"],d:"A CGI composite cityscape, shown across its first and second iterations.",imgs:["6cb11af89cb24d59aa292b4d59655d22~mv2.png","23b75e2da61340598054ac7bfc047138~mv2.png"],c:["Dark City First Iteration","Dark City Second Iteration"]},
+ {t:"Dragon Slayer - Berserk",cat:"Props & Models",tags:["Prop Model","Maya","Substance Painter"],d:"Modelled in Maya and textured with Substance Painter.",imgs:["2189928a63614d71b9c8947728e7a019~mv2.png"],c:["Dragon Slayer - Berserk"]},
+ {t:"UE4 Toon Shader",cat:"Real-Time & FX",tr:6,tags:["Shaders","Unreal Engine 4"],d:"Unreal Engine 4 toon shader and node setup for the short film \"The Curse of Bat\". Credits to Poke on YouTube for the tutorial.",imgs:["824fcf4adf284d55b67898cbc30a4fd6~mv2.png","96abc477758a4eaf916c178fee295466~mv2.png"],c:["UE4 Toon Shader P1","UE4 Toon Shader P2"]},
+ {t:"Drone",cat:"Props & Models",size:"half",tags:["Hard-Surface Model","Maya","Substance Painter","Blender"],d:"Drone modelled in Autodesk Maya, textured in Substance Painter and rigged in Blender.",imgs:["91fcdd1a9edb4fc3a02bc91b5d9e7073~mv2.png"],c:["Drone"]},
+ {t:"Fire Sprite Test",cat:"Real-Time & FX",size:"half",tr:5,tags:["VFX","Unreal Engine"],d:"Unreal test of a simplified fire sprite for games or film.",imgs:["48ffcab208e540dba34b56dc135e68ba~mv2.gif"],c:["Fire Sprite Test"]},
+ {t:"Smoke Simulations in Blender",cat:"Short Films",size:"half",tags:["Simulation","Blender"],d:"Smoke simulation for the short animated film \"Moonboy\".",imgs:["b4c21c7fec754fd49f6757d055c9534b~mv2.png"],c:["Smoke Simulations in Blender"]},
+ {t:"Bed Render",cat:"Props & Models",size:"half",tags:["Modelling","Maya","Substance Painter"],d:"Bed made in Maya and Substance Painter for Mighty Kingdom's graduate application.",imgs:["a63f3828f8d043389bb898cc695ec99d~mv2.png"],c:["Bed Render"]}
+];
+const grid=document.getElementById("grid"),filters=document.getElementById("filters");
+P.forEach((p,i)=>{const c=document.createElement("div");c.className="card"+(p.size?" "+p.size:"");c.dataset.cat=p.cat;
+ const cid=p.imgs[p.cv||0],tr=p.tr||0;c.innerHTML=`<img src="${SZ(cid,p.size?1600:960,p.size?900:540)}" alt="${p.t}" loading="lazy" style="${tr?`top:-${tr}%;height:${100+tr}%`:""}">${p.imgs.length>1?`<div class="count">${p.imgs.length} Images</div>`:""}<div class="meta"><h3>${p.t}</h3><div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div></div>`;
+ c.onclick=()=>openLB(i,0);grid.appendChild(c)});
+["All",...new Set(P.map(p=>p.cat))].forEach((f,i)=>{const b=document.createElement("button");b.textContent=f;if(!i)b.className="on";
+ b.onclick=()=>{filters.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ grid.querySelectorAll(".card").forEach(c=>c.classList.toggle("hide",f!=="All"&&c.dataset.cat!==f))};filters.appendChild(b)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+grid.querySelectorAll(".card").forEach((c,i)=>{c.style.transitionDelay=(i%3)*80+"ms";io.observe(c)});
+const lb=document.getElementById("lb"),lbImg=document.getElementById("lbImg"),th=document.getElementById("lbThumbs");let cp=0,ci=0;
+function openLB(p,i){cp=p;document.getElementById("lbTitle").textContent=P[p].t;document.getElementById("lbDesc").textContent=P[p].d;
+ th.innerHTML=P[p].imgs.length>1?P[p].imgs.map((id,k)=>`<img src="${SZ(id,200,130)}" data-k="${k}">`).join(""):"";
+ th.querySelectorAll("img").forEach(t=>t.onclick=()=>show(+t.dataset.k));
+ document.getElementById("lbPrev").style.display=document.getElementById("lbNext").style.display=P[p].imgs.length>1?"":"none";
+ show(i);lb.classList.add("open");document.body.style.overflow="hidden"}
+function show(i){const n=P[cp].imgs.length;ci=(i+n)%n;lbImg.src=FULL(P[cp].imgs[ci]);lbImg.alt=(P[cp].c||[])[ci]||P[cp].t;document.getElementById("lbCap").textContent=P[cp].imgs.length>1?(P[cp].c||[])[ci]||"":"";th.querySelectorAll("img").forEach((t,k)=>t.classList.toggle("on",k===ci))}
+function closeLB(){lb.classList.remove("open");document.body.style.overflow=""}
+document.getElementById("lbClose").onclick=closeLB;document.getElementById("lbPrev").onclick=()=>show(ci-1);document.getElementById("lbNext").onclick=()=>show(ci+1);
+lb.onclick=e=>{if(e.target===lb||e.target.classList.contains("lb-stage"))closeLB()};
+addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")closeLB();if(e.key==="ArrowRight")show(ci+1);if(e.key==="ArrowLeft")show(ci-1)});
+const nav=document.getElementById("nav");addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>40));
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
